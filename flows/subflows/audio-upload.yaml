@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+---
+- tapOn:
+    text: ".*Audio Upload.*|.*Upload Audio.*|.*Audio.*"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Choose File|Browse|Files|Pick|Select File|Dosya Seç"
+    optional: true
+- waitForAnimationToEnd
+
+- tapOn:
+    text: ".*Downloads.*|.*İndirilenler.*"
+    optional: true
+- tapOn: "note_test.m4a"
+- waitForAnimationToEnd:
+    timeout: 60000
+- assertVisible: ".*Note.*|.*Transcript.*"

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="R6CW900W4XW" tests="1" failures="0" time="237.0">
+    <testcase id="NoteAI Full E2E" name="NoteAI Full E2E" classname="NoteAI Full E2E" time="237.0" status="SUCCESS">
+      <properties>
+        <property name="tags" value="smoke"/>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

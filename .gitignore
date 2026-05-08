@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+._*
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+# Maestro debug output that lands in cwd
+[0-9][0-9]-*.png
+
+# Future runs — keep only the showcase run (run-20260508-131527) committed
+reports/run-*
+!reports/run-20260508-131527/
+!reports/run-20260508-131527/**
+
+# Allure history regenerated each run
+reports/.allure-history/

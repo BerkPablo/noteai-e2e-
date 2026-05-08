@@ -1,0 +1,123 @@
+appId: ${APP_ID}
+name: NoteAI Full E2E
+tags: [smoke]
+---
+- launchApp:
+    clearState: true
+    permissions: { all: allow }
+- takeScreenshot: 01-launched
+
+- assertVisible: "Get Started"
+- tapOn: "Terms of Use"
+- waitForAnimationToEnd
+- assertVisible:
+    text: "Terms of Use"
+- takeScreenshot: 02-terms
+- back
+
+- assertVisible: "Get Started"
+- tapOn: "Privacy Policy"
+- waitForAnimationToEnd
+- assertVisible:
+    text: "Privacy Policy"
+- takeScreenshot: 03-privacy
+- back
+
+- assertVisible: "Get Started"
+- tapOn: "Get Started"
+- waitForAnimationToEnd
+
+- runFlow:
+    when:
+      visible:
+        text: ".*Instant.*Note Conversion.*"
+    commands:
+      - takeScreenshot: 04-onboarding-1
+      - tapOn: "Continue"
+      - waitForAnimationToEnd
+
+- runFlow:
+    when:
+      visible:
+        text: ".*Collaborate.*Languages.*|.*Across.*Languages.*"
+    commands:
+      - takeScreenshot: 05-onboarding-2
+      - tapOn: "Continue"
+      - waitForAnimationToEnd
+
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+      - waitForAnimationToEnd
+
+- extendedWaitUntil:
+    visible: "Note AI"
+    timeout: 30000
+- assertVisible: "All Notes"
+- assertVisible: "Record"
+- assertVisible: "New Note"
+- takeScreenshot: 06-home
+
+- tapOn: "New Note"
+- waitForAnimationToEnd
+- assertVisible:
+    text: ".*Upload Audio.*"
+- tapOn:
+    text: ".*Upload Audio.*"
+- waitForAnimationToEnd
+
+- tapOn:
+    text: "Ses|Audio"
+- waitForAnimationToEnd
+- tapOn: "note_test.m4a"
+
+- extendedWaitUntil:
+    visible: "Today"
+    timeout: 120000
+- takeScreenshot: 07-note-in-list
+
+- tapOn:
+    text: ".*Product Review.*"
+- waitForAnimationToEnd
+- assertVisible: "Note Tools"
+- takeScreenshot: 08-note-detail
+
+- tapOn: "Note Tools"
+- waitForAnimationToEnd
+- assertVisible:
+    text: ".*Translate.*"
+- tapOn:
+    text: "^Translate$|.*Translate\\b.*"
+- waitForAnimationToEnd
+- assertVisible: "Translate this note"
+- tapOn: "Albanian"
+- tapOn: "Done"
+- takeScreenshot: 09-translate-started
+
+- extendedWaitUntil:
+    visible:
+      text: ".*Rishikimi.*"
+    timeout: 180000
+- takeScreenshot: 10-translated-list
+
+- tapOn:
+    text: ".*Rishikimi.*"
+- waitForAnimationToEnd
+- assertVisible: "Note Tools"
+- takeScreenshot: 11-translated-detail
+
+- tapOn: "Note Tools"
+- waitForAnimationToEnd
+- assertVisible:
+    text: ".*Quiz.*"
+- tapOn:
+    text: "^Quiz$|.*Quiz\\b.*"
+- waitForAnimationToEnd
+
+- extendedWaitUntil:
+    visible:
+      text: ".*Question 1.*|^[0-9]+/[0-9]+$"
+    timeout: 180000
+- takeScreenshot: 12-quiz-generated

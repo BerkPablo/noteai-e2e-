@@ -1,0 +1,1 @@
+{"uid":"b1a8273437954620fa374b796ffaacdd","name":"behaviors","children":[{"name":"NoteAI Full E2E","uid":"afd288a1c486f079","parentUid":"b1a8273437954620fa374b796ffaacdd","status":"passed","time":{"duration":237000},"flaky":false,"newFailed":false,"newPassed":true,"newBroken":false,"retriesCount":0,"retriesStatusChange":false,"parameters":["smoke"],"tags":[]}]}

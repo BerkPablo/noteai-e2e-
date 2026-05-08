@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+---
+- repeat:
+    times: 6
+    commands:
+      - tapOn:
+          text: "Continue|Next|Got it|Start|Allow|Get Started|İleri|Devam"
+          optional: true
+      - waitForAnimationToEnd:
+          timeout: 2000

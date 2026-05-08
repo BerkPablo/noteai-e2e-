@@ -1,0 +1,1 @@
+{"Test Suite:NoteAI Full E2E#NoteAI Full E2E":{"statistic":{"failed":1,"broken":0,"skipped":0,"passed":1,"unknown":0,"total":2},"items":[{"uid":"1214c0f692c4f658","status":"failed","time":{"duration":62000}},{"uid":"63fec127d8bf11f5","status":"passed","time":{"duration":94000}}]}}
